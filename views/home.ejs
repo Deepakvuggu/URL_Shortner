@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shorten.it | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #22c55e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            outline: none;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        .result-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            padding: 16px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .short-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            background: #eef2ff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .short-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .destination-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: inline-block;
+            max-width: 350px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            transition: color 0.2s;
+        }
+
+        .destination-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .count-badge {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            transition: all 0.4s ease;
+        }
+
+        .pulse-update {
+            background: #dcfce7;
+            color: #166534;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Shorten.it</h1>
+            <p style="color: var(--text-muted)">Manage and track your URLs in real-time.</p>
+        </header>
+
+        <% if (locals.id) { %>
+            <div class="result-box">
+                <div>
+                    <span
+                        style="font-size: 0.75rem; color: #166534; display: block; font-weight: 700; letter-spacing: 0.05em;">SUCCESSFULLY
+                        GENERATED</span>
+                    <strong style="font-size: 1.1rem;">http://localhost:8080/url/<%= id %></strong>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <a href="http://localhost:8080/url/<%= id %>" target="_blank"
+                        onclick="setTimeout(() => { window.location.href='/' }, 100)" style="text-decoration: none;">
+                        <button type="button" class="btn-secondary">Visit ↗</button>
+                    </a>
+                    <button id="copyBtn" onclick="copyAndRedirect('http://localhost:8080/url/<%= id %>')">
+                        Copy Link
+                    </button>
+                </div>
+            </div>
+            <% } %>
+
+                <div class="card">
+                    <form method="POST" action="/url">
+                        <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">PASTE YOUR
+                            URL</label>
+                        <div class="form-group">
+                            <input type="text" name="url" placeholder="https://example.com/very-long-link-to-shorten"
+                                required />
+                            <button type="submit">Shorten Now</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Short Link</th>
+                                <th>Original Destination</th>
+                                <th style="text-align: center;">Clicks (Live)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="url-table-body">
+                            <% if (locals.urls) { %>
+                                <% urls.forEach((url, index)=> { %>
+                                    <tr>
+                                        <td style="color: var(--text-muted);">
+                                            <%= index + 1 %>
+                                        </td>
+                                        <td>
+                                            <a href="http://localhost:8080/url/<%= url.shortId %>" target="_blank"
+                                                class="short-link">
+                                                <%= url.shortId %> ↗
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a href="<%= url.redirectURL %>" target="_blank" class="destination-link"
+                                                title="<%= url.redirectURL %>">
+                                                <%= url.redirectURL %>
+                                            </a>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <span class="count-badge" data-shortid="<%= url.shortId %>">
+                                                <%= url.visitHistory.length %>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                                        <% } %>
+                        </tbody>
+                    </table>
+                </div>
+    </div>
+
+    <script>
+        // Copies text, shows feedback, then redirects to home route
+        function copyAndRedirect(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.innerText = 'Copied!';
+                btn.style.backgroundColor = '#22c55e';
+
+                // 800ms delay so user sees success state before the page reloads to /
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 800);
+            });
+        }
+
+        // Live Click Polling
+        async function updateStats() {
+            try {
+                const response = await fetch('/api/urls');
+                if (!response.ok) return;
+                const data = await response.json();
+
+                data.forEach(url => {
+                    const badge = document.querySelector(`.count-badge[data-shortid="${url.shortId}"]`);
+                    if (badge) {
+                        const newCount = url.visitHistory.length;
+                        const oldCount = parseInt(badge.innerText);
+
+                        if (newCount !== oldCount) {
+                            badge.innerText = newCount;
+                            badge.classList.add('pulse-update');
+                            setTimeout(() => badge.classList.remove('pulse-update'), 600);
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error("Live stats error:", err);
+            }
+        }
+
+        setInterval(updateStats, 5000);
+    </script>
+</body>
+
+</html>
